@@ -1,0 +1,83 @@
+:root {
+  --primary: #0d6efd;
+  --dark: #212529;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* NAVBAR */
+.navbar {
+  backdrop-filter: blur(8px);
+}
+
+/* HERO SLIDER */
+.hero {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  animation: heroSlider 18s infinite;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes heroSlider {
+  0%{
+  background-image: url("../images/hero2.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+  33%{
+  background-image: url("../images/hero3.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+  66%{
+  background-image: url("../images/hero4.jpg");
+  background-size: cover;
+  background-position: center;
+}
+  100%{
+  background-image: url("../images/hero5.jpg");
+  background-size: cover;
+  background-position: center;
+}
+
+}
+
+/* CARDS */
+.service-card, .project-card {
+  border-radius: 16px;
+  transition: 0.4s;
+}
+
+.service-card:hover, .project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
